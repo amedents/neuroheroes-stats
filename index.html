@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NeuroHeroes">
+<meta name="theme-color" content="#0b0e15">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link rel="icon" sizes="512x512" href="./icon-512.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>NeuroHeroes · Channel performance</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0b0e15;--card:#141923;--edge:#29303e;--ink:#f3f5fa;--muted:#a3afc3;--tt:#5ae8d7;--yt:#ff818a;--accent:#bbf687}
+body{margin:0;background:radial-gradient(ellipse at 70% 0%,#18243566,transparent 600px),var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;min-height:100vh}
+main{width:min(1080px,100%);margin:auto;padding:calc(22px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(30px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h1,h2,h3,p,dl,dd{margin:0}h1{font-size:clamp(22px,4vw,27px);letter-spacing:-.9px;line-height:1.15}h2{font-size:20px;letter-spacing:-.5px}h3{font-size:17px}
+p,small,dt,footer{color:var(--muted)}small,dt,footer,.small{font-size:13px}a{color:inherit;text-underline-offset:4px;text-decoration-color:#6a7890}a:hover{color:var(--accent)}
+button,input,select,.button{font:inherit;color:inherit;background:#1f2633;border:1px solid #364051;border-radius:11px;padding:9px 14px;cursor:pointer;min-height:44px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+input{cursor:text;font-size:16px;min-width:0;width:100%;font-weight:400}
+button:hover,.button:hover,select:hover{border-color:#8c99ae}button:disabled{opacity:.55;cursor:default}
+.primary{color:#102015;background:var(--accent);border-color:transparent}.primary:hover{color:#102015;background:#d3fbb2}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.row,.split,.brand,header{display:flex;align-items:center;gap:12px}.row,.split{flex-wrap:wrap}.split,header{justify-content:space-between}
+header{margin-bottom:26px}.brand{gap:11px}.brand img{border-radius:13px;width:46px;height:46px}
+header .row{gap:8px}.ico{height:20px;width:20px;flex-shrink:0;vertical-align:middle}.symbol{display:none}
+header button{font-size:14px}.pane{background:var(--card);border:1px solid var(--edge);border-radius:19px;padding:clamp(16px,2.4vw,26px)}
+section{margin:16px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tt{--brand:var(--tt);--wash:#183036}.yt{--brand:var(--yt);--wash:#331e2b}
+.network{background:linear-gradient(145deg,var(--wash),var(--card) 55%);position:relative}
+.network:before{content:"";position:absolute;inset:-1px 10% auto;height:1px;background:linear-gradient(90deg,transparent,var(--brand),transparent)}
+.logo{width:37px;height:37px;display:grid;place-items:center;background:#090c13;border-radius:11px}.logo .ico{width:24px;height:24px}
+.identity{display:flex;align-items:center;gap:10px;text-decoration:none}.identity small{display:block;font-weight:400}
+.kpi{font-size:clamp(34px,5.4vw,52px);font-weight:700;letter-spacing:-1.6px;line-height:1.25;overflow-wrap:anywhere}
+.kpi span{color:var(--muted);font-size:14px;font-weight:500;letter-spacing:0;margin-left:9px}
+dl{display:grid;gap:12px 8px;grid-template-columns:repeat(3,minmax(0,1fr));padding-top:16px;margin-top:18px;border-top:1px solid #ffffff19}
+dd{font-size:clamp(17px,2.3vw,23px);font-weight:650;overflow-wrap:anywhere}dd small{display:block;font-weight:500}
+.delta{color:var(--brand);font-weight:550;font-size:13px}.down{color:#ffb284}.mainStat{margin:23px 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.stamp{margin-top:14px;display:block;font-size:12px;color:var(--muted)}.warning{color:#ffce91}
+#status:empty{display:none}#status{margin:8px 0;padding:12px 16px;border-radius:12px;background:#282333;color:#ffdca5}
+.tabs{display:inline-flex;border:1px solid var(--edge);border-radius:12px;padding:3px;background:#0d111a;gap:3px}
+.tabs button{background:transparent;min-height:36px;border:0;color:var(--muted);font-size:14px;padding:6px 13px;border-radius:8px}
+.tabs button[aria-pressed=true]{background:#2b3443;color:white}.tabs button:hover{color:white}
+.key{display:inline-flex;align-items:center;gap:7px;font-size:14px}.key:before{content:"";background:var(--brand);width:9px;height:9px;border-radius:50%}
+.chart{margin:16px 0 9px;min-height:160px}.chart svg{display:block;width:100%;overflow:visible}
+#chartNote{font-size:13px}#legend{gap:18px;margin-top:15px}.chart text{fill:var(--muted);font:12px system-ui}
+#clips{margin-top:12px}.clip{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) repeat(4, minmax(75px,12%));gap:8px;padding:14px 0;border-top:1px solid var(--edge)}
+.clip strong,.cols{text-align:right}.clip .identity{overflow-wrap:anywhere;font-weight:600}.clip strong small{display:none}.clip .logo{flex-shrink:0}
+.cols{border:0;color:var(--muted);font-size:13px;padding:5px 0 10px}.cols span:first-child{text-align:left}
+.controls{gap:8px}select{font-size:14px;padding:9px 8px}
+#connect{padding:clamp(20px,4vw,42px);position:relative;overflow:hidden;background:linear-gradient(115deg,#182937,#152030 58%,#202e43)}
+#connect h2{font-size:clamp(24px,4vw,34px);line-height:1.15;letter-spacing:-1px;margin:12px 0}#connect p{max-width:510px;color:#c5d0e0}
+#connect form{max-width:510px;margin-top:20px;display:flex;gap:9px}#connect input{background:#0b111cbd;border-color:#485970}
+.overline{color:var(--accent);font-size:11px;letter-spacing:1.7px;font-weight:750;text-transform:uppercase}
+#landscape{position:absolute;right:0;bottom:0;width:42%;pointer-events:none}
+#connect>div{position:relative}#connect .small{margin-top:14px}
+footer{line-height:1.65}footer .row{margin-bottom:14px}footer p{max-width:780px}
+dialog{background:var(--card);color:var(--ink);border:1px solid #465267;border-radius:20px;width:min(460px,92vw);padding:22px}
+dialog::backdrop{background:#05070cc9}dialog p{margin:14px 0}dialog h3{margin-top:20px}dialog .row{gap:8px}dialog button,.button{font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:850px){#landscape{display:none}.grid{gap:12px}.grid .split{gap:6px}.network .split>a:last-child{font-size:13px}}
+@media(max-width:690px){
+ main{padding-top:calc(15px + env(safe-area-inset-top))}header{margin-bottom:18px}header button{padding:8px;width:44px}header button span{display:none}
+ header small{font-size:12px}.brand img{width:40px;height:40px}.brand{gap:8px}.grid{grid-template-columns:1fr}
+ .mainStat{margin:14px 0 0}.kpi{font-size:35px}dl{margin-top:11px;padding-top:12px}dd{font-size:20px}.stamp{margin-top:9px}
+ .clip{grid-template-columns:repeat(4,1fr);row-gap:12px}.clip .identity{grid-column:1/-1}.clip strong small{display:block;font-weight:400;font-size:12px}.clip strong{text-align:left;overflow-wrap:anywhere}.cols{display:none}
+ .controls{width:100%;display:grid;grid-template-columns:1fr 1fr}.controls select{width:100%;min-width:0}
+ #connect form{flex-direction:column}.tabs button{padding-inline:10px;min-height:39px}
+}
+@media(max-width:380px){header small{display:none}h1{font-size:19px}.grid .identity small{font-size:12px}dt{font-size:12px}}
+</style>
+</head>
+<body>
+<svg class="symbol" xmlns="http://www.w3.org/2000/svg">
+<symbol id="tt" viewBox="0 0 24 24"><path id="note" d="M14 2h3c.4 3.2 2.2 5 5 5.4v3.7a9 9 0 0 1-5-1.6v6.2a6.8 6.8 0 1 1-8-6.6v3.8a3.1 3.1 0 1 0 4.2 2.8V2z"/><use href="#note" fill="#ff275c" x="1" y=".7"/><use href="#note" fill="#00f5ed" x="-1" y="-.7"/><use href="#note" fill="white"/></symbol>
+<symbol id="yt" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff1635"/><path d="M10 8v8l6-4z" fill="white"/></symbol>
+<symbol id="sync" viewBox="0 0 24 24"><path d="M20 5v6h-6M4 19v-6h6M5 8a8 8 0 0 1 15 3M4 13a8 8 0 0 0 15 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="devices" viewBox="0 0 24 24"><path d="M12 16H3V4h17v4M7 20h5m-2-4v4m5-9h7v10h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
+<main>
+<header>
+ <div class="brand"><img src="./icon-180.png" alt=""><div><h1>NeuroHeroes</h1><small>Channel performance</small></div></div>
+ <div class="row"><button id="manage" aria-label="Devices and backups"><svg class="ico" aria-hidden="true"><use href="#devices"/></svg><span>Devices</span></button>
+ <button class="primary" id="refresh" aria-label="Refresh snapshots" hidden><svg class="ico" aria-hidden="true"><use href="#sync"/></svg><span>Refresh</span></button></div>
+</header>
+<p id="status" role="status"></p>
+<section class="pane" id="connect">
+ <svg id="landscape" viewBox="0 0 240 146" aria-hidden="true" shape-rendering="crispEdges">
+  <circle fill="#bef591" cx="153" cy="71" r="44"/>
+  <path fill="#95d7aa" d="M110 79h86v4h-86zM114 89h78l-3 5h-72zM120 99h66l-8 9h-50z"/>
+  <path fill="#cde4f9" d="M85 34h2v6h-2zM83 36h6v2h-6zM205 22h2v6h-2zM203 24h6v2h-6zM108 17h2v2h-2zM61 70h2v2h-2zM217 51h2v2h-2z"/>
+  <path fill="#385568" d="m0 146 81-66 16 15 16-10 42 21 55-44 30 25v59"/>
+  <path fill="#25394e" d="m24 146 50-37 33 8 33-14 40 14 60-32v61"/>
+  <path fill="#111b2b" d="M56 146l74-33V82h-4V71h5v5h5v-5h5v5h6v-5h4V57h-3l11-19 11 19h-3v26h5V68h-3l10-17 10 17h-3v42h8l46 17v19"/>
+  <path fill="#5ee3cf" d="M158 39V22h2v2h11l-5 4 5 4h-11v7zm-2 23h3v7h-3zm20 12h3v6h-3zm-40 12h3v6h-3z"/>
+  <path fill="#0d1421" d="m0 146 65-19 33 4 50-12 33-5 59 20v12"/>
+ </svg>
+ <div><span class="overline">Private dashboard</span><h2>Connect this device</h2>
+ <p>Open <b>Connect.html</b> on the NeuroHeroes PC. Scan the QR code or paste the pairing code to see views, audience growth and top clips.</p>
+ <form id="pair"><input type="password" aria-label="Pairing code" id="code" autocomplete="off" placeholder="Pairing code" required><button class="primary">Connect</button></form>
+ <p class="small">Only the pairing code works here. Keep your account passwords private.</p></div>
+</section>
+<section class="grid" id="accounts" aria-label="Accounts"></section>
+<div id="dash" hidden>
+<section class="pane">
+ <div class="split"><h2>Growth</h2><div class="tabs" id="period" aria-label="Chart range">
+ <button data-days="7" aria-pressed="true">7 days</button><button data-days="30" aria-pressed="false">30 days</button><button data-days="0" aria-pressed="false">All</button></div></div>
+ <div class="split" id="legend"><div class="row"><span class="key tt">TikTok</span><span class="key yt">YouTube</span></div>
+ <select id="metric" aria-label="Chart metric"><option value="views">Views</option><option value="audience">Audience</option><option value="likes">Likes</option><option value="comments">Comments</option><option value="rate">Engagement</option></select></div>
+ <div class="chart" id="chart"></div><p id="chartNote"></p>
+</section>
+<section class="pane">
+ <div class="split"><h2>Clip rankings</h2><div class="row controls">
+ <select id="platform" aria-label="Filter by platform"><option value="">All platforms</option><option value="tt">TikTok</option><option value="yt">YouTube</option></select>
+ <select id="sort" aria-label="Rank clips by"><option value="views">Most views</option><option value="rate">Engagement</option><option value="likes">Most likes</option><option value="comments">Most comments</option></select></div></div>
+ <div id="clips"></div>
+</section>
+</div>
+<footer><p>Views, likes and comments cover tracked posts. Engagement is (likes + comments) ÷ views. A dash means a count is missing or the rate has no views yet. Changes compare the first and last readings in the selected range.</p>
+<p style="margin-top:8px">Refresh checks GitHub for encrypted snapshots from the PC. Your pairing key stays on this device. Open Studio for watch time and real-time analytics.</p></footer>
+</main>
+<dialog id="settings">
+ <div class="split"><h2>Devices &amp; backups</h2><button id="close">Done</button></div>
+ <p id="pairHelp">Get your private code from Connect.html in the NeuroHeroesStats folder on your PC.</p>
+ <div class="row"><button id="copy" hidden>Copy code</button><button id="forget" hidden>Disconnect</button></div>
+ <h3>Local history</h3><p>Export saves a readable JSON file without the pairing key. Import changes only this device. A refresh adds new readings from the PC.</p>
+ <div class="row"><button id="backup">Export</button><button id="upload">Import</button><input id="file" type="file" accept=".json,application/json" hidden></div>
+ <div id="choice" hidden><p id="summary"></p><div class="row"><button id="merge">Merge</button><button id="replace">Replace local history</button></div></div>
+ <p id="feedback" role="status"></p>
+</dialog>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const accounts={
+  tt:{name:"TikTok",handle:"@neuroheroes",count:"Followers",profile:"https://www.tiktok.com/@neuroheroes",studio:"https://www.tiktok.com/tiktokstudio/analytics/overview",id:/^\d{15,22}$/},
+  yt:{name:"YouTube",handle:"@NeuroHeroesLive",count:"Subscribers",profile:"https://www.youtube.com/@NeuroHeroesLive",studio:"https://studio.youtube.com/channel/UCEx-59jZg6hf_unL4wn8S7w/analytics/tab-overview/period-default",id:/^[\w-]{11}$/}
+};
+const channels=Object.keys(accounts), labels={views:"Views",likes:"Likes",comments:"Comments",rate:"Engagement"};
+const storageKey="neuroheroes_stats_v1";
+const codeRE=/^[0-9a-f]{32}\.[\w-]{43}$/;
+const number=new Intl.NumberFormat("en-US");
+const formatted=n=>n==null?"—":number.format(n);
+const percentage=n=>n==null?"—":n.toFixed(1)+"%";
+const dateText=t=>new Date(t).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+const link=(url,content,cls="")=>'<a class="'+cls+'" href="'+url+'" target="_blank" rel="noopener noreferrer">'+content+'</a>';
+const logo=k=>'<span class="logo"><svg class="ico" aria-hidden="true"><use href="#'+k+'"/></svg></span>';
+const validCount=n=>n===null||(Number.isSafeInteger(n)&&n>=0&&n<1e13);
+function normalize(rows){
+  if(!Array.isArray(rows)||rows.length>10000) throw Error("Invalid history");
+  return rows.map(({at,channel,audience,posts})=>{
+    if(!channels.includes(channel)||!validCount(audience)||typeof at!=="string"||!Number.isFinite(Date.parse(at))||Date.parse(at)>Date.now()+300000||!Array.isArray(posts)) throw Error("Invalid reading");
+    const seen=new Set();
+    posts=posts.map(({id,title,views,likes,comments})=>{
+      if(typeof id!=="string"||!accounts[channel].id.test(id)||seen.has(id)||typeof title!=="string"||!title.trim()||title.length>160||![views,likes,comments].every(validCount)) throw Error("Invalid clip");
+      seen.add(id);
+      return {id,title,views,likes,comments};
+    });
+    return {at:new Date(at).toISOString(),channel,audience,posts};
+  }).sort((a,b)=>a.at.localeCompare(b.at));
+}
+function merged(old,rows){
+  const entries=new Map();
+  for(const row of [...old,...rows]) entries.set(row.channel+row.at,row);
+  return normalize([...entries.values()]);
+}
+function rate({views,likes,comments}){
+  return views>0&&likes!=null&&comments!=null?100*(likes+comments)/views:null;
+}
+function totals(row){
+  const result={...row};
+  for(const key of ["views","likes","comments"]){
+    result[key]=row.posts.some(p=>p[key]==null)?null:row.posts.reduce((sum,p)=>sum+p[key],0);
+  }
+  result.rate=rate(result);
+  return result;
+}
+function change(current,first){
+  if(current==null||first==null)return "";
+  const d=current-first;
+  return '<span class="delta'+(d<0?' down':'')+'">'+(d>0?"+":"")+formatted(d)+' change</span>';
+}
+let rows=[],pairing="",pending=[],days=7,loading=false,volatile=false;
+function status(message){
+  $("status").textContent=[message,volatile?"Storage is blocked or full. Changes last only in this tab.":""].filter(Boolean).join(" ");
+}
+function save(){
+  try{localStorage.setItem(storageKey,JSON.stringify({pairing,rows}));volatile=false}
+  catch(err){volatile=true}
+}
+function windowRows(k){
+  const all=rows.filter(r=>r.channel===k);
+  if(!days||!all.length)return all;
+  const cutoff=Date.parse(all.at(-1).at)-days*86400000;
+  return all.filter(r=>Date.parse(r.at)>=cutoff);
+}
+function profile(k){
+  const a=accounts[k],list=windowRows(k),last=list.at(-1);
+  const title='<div class="split">'+link(a.profile,logo(k)+'<div><h3>'+a.name+'</h3><small>'+a.handle+' ↗</small></div>',"identity")+link(a.studio,"Studio ↗","small")+'</div>';
+  if(!last)return '<article class="pane network '+k+'">'+title+(rows.length?'<p class="stamp">No reading yet.</p>':'')+'</article>';
+  const total=totals(last),first=list.length>1?totals(list[0]):{};
+  const stale=Date.now()-Date.parse(last.at)>36*3600000;
+  return '<article class="pane network '+k+'">'+title+
+    '<div class="mainStat"><div class="kpi">'+formatted(total.views)+'<span>views</span></div>'+change(total.views,first.views)+'</div>'+
+    '<small>'+last.posts.length+' tracked '+(last.posts.length===1?"post":"posts")+' · '+percentage(total.rate)+' engagement</small>'+
+    '<dl><div><dt>'+a.count+'</dt><dd>'+formatted(total.audience)+'<small>'+change(total.audience,first.audience)+'</small></dd></div>'+
+    '<div><dt>Likes</dt><dd>'+formatted(total.likes)+'</dd></div><div><dt>Comments</dt><dd>'+formatted(total.comments)+'</dd></div></dl>'+
+    '<span class="stamp'+(stale?' warning':'')+'">'+(stale?'Last reading overdue · ':'Checked ')+dateText(last.at)+'</span></article>';
+}
+function chart(){
+  const metric=$("metric").value,box=$("chart");
+  const groups=channels.map(k=>windowRows(k).map(totals).map(row=>({x:Date.parse(row.at),y:row[metric]})));
+  const points=groups.flat().filter(p=>p.y!=null);
+  if(!points.length){box.innerHTML="<p>No readings for this metric yet.</p>";$("chartNote").textContent=metric==="rate"?"Engagement requires views and both reaction counts.":"";return}
+  const min=Math.min(...points.map(p=>p.x)),max=Math.max(...points.map(p=>p.x));
+  const top=Math.max(2,Math.ceil(Math.max(...points.map(p=>p.y))/2)*2);
+  const w=Math.max(240,box.clientWidth),h=176,left=52,right=w-28;
+  const x=t=>min===max?(left+right)/2:left+(t-min)/(max-min)*(right-left);
+  const y=v=>h-29-v/top*(h-42);
+  const fmt=v=>metric==="rate"?percentage(v):formatted(v);
+  const compact=new Intl.NumberFormat("en",{notation:"compact",maximumFractionDigits:1});
+  let svg='<svg role="img" aria-label="'+$("metric").selectedOptions[0].text+' by channel" viewBox="0 0 '+w+' '+h+'">';
+  for(const n of [0,top/2,top]){
+    svg+='<text x="'+(left-10)+'" y="'+(y(n)+4)+'" text-anchor="end">'+compact.format(n)+(metric==="rate"?"%":"")+'</text><path d="M'+left+' '+y(n)+'H'+right+'" stroke="#354052" stroke-dasharray="3 4"/>';
+  }
+  const timeOpts=max-min<86400000?{hour:"2-digit",minute:"2-digit"}:{day:"numeric",month:"short"};
+  for(const t of new Set([min,max]))svg+='<text x="'+x(t)+'" y="'+(h-3)+'" text-anchor="middle">'+new Date(t).toLocaleString("en-GB",timeOpts)+'</text>';
+  groups.forEach((g,i)=>{
+    const colour="var(--"+channels[i]+")";
+    let path="",pen="M";
+    for(const p of g){
+      if(p.y==null){pen="M";continue}
+      path+=pen+x(p.x)+" "+y(p.y);pen="L";
+    }
+    if(path)svg+='<path d="'+path+'" stroke="'+colour+'" stroke-width="'+(i?2:3)+'" '+(i?'stroke-dasharray="6 5"':'')+' fill="none"/>';
+    const usable=g.filter(p=>p.y!=null);
+    for(const p of usable.length>50?[usable[0],usable.at(-1)]:usable){
+      svg+='<circle cx="'+x(p.x)+'" cy="'+y(p.y)+'" r="'+(i?3:5)+'" fill="'+colour+'"><title>'+accounts[channels[i]].name+' · '+dateText(p.x)+' · '+fmt(p.y)+'</title></circle>';
+    }
+  });
+  box.innerHTML=svg+'</svg>';
+  $("chartNote").textContent=groups.map((g,i)=>{
+    const valid=g.filter(p=>p.y!=null);
+    return accounts[channels[i]].name+"  "+(!valid.length?"—":valid.length===1?fmt(valid[0].y)+" (one reading)":fmt(valid[0].y)+" → "+fmt(valid.at(-1).y));
+  }).join("     ·     ")+"  ·  "+dateText(min)+(min===max?"":" – "+dateText(max));
+}
+function ranking(){
+  const box=$("clips"),metric=$("sort").value;
+  const posts=channels.filter(k=>!$("platform").value||$("platform").value===k)
+    .flatMap(k=>(windowRows(k).at(-1)?.posts||[]).map(post=>({...post,channel:k,rate:rate(post)})))
+    .sort((a,b)=>(b[metric]??-1)-(a[metric]??-1));
+  if(!posts.length){box.innerHTML="<p>No tracked posts in the latest reading.</p>";return}
+  box.innerHTML='<div class="clip cols"><span>Post</span>'+Object.values(labels).map(t=>'<span>'+t+'</span>').join("")+'</div>';
+  for(const post of posts){
+    const k=post.channel,a=accounts[k],row=document.createElement("div");
+    const url=k==="tt"?a.profile+"/video/"+post.id:"https://www.youtube.com/shorts/"+post.id;
+    row.className="clip "+k;
+    row.innerHTML=link(url,logo(k)+'<div><span></span><small>'+a.name+' ↗</small></div>',"identity")+
+      Object.keys(labels).map(key=>'<strong><small>'+labels[key]+'</small>'+(key==="rate"?percentage(post.rate):formatted(post[key]))+'</strong>').join("");
+    row.querySelector("div>span").textContent=post.title;
+    box.append(row);
+  }
+}
+function draw(){
+  $("connect").hidden=!!pairing;
+  $("refresh").hidden=$("copy").hidden=$("forget").hidden=!pairing;
+  $("dash").hidden=!rows.length;
+  $("backup").disabled=!rows.length;
+  $("accounts").innerHTML=channels.map(profile).join("");
+  if(rows.length){chart();ranking()}
+}
+async function decrypt(code){
+  if(!codeRE.test(code))throw Error("Check the pairing code from Connect.html.");
+  const [id,secret]=code.split(".");
+  const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),12000);
+  let file;
+  try{
+    const response=await fetch("https://api.github.com/gists/"+id,{credentials:"omit",cache:"no-store",signal:abort.signal,redirect:"error"});
+    if(!response.ok)throw Error("Fetch failed");
+    file=(await response.json()).files["snapshot.txt"];
+  }catch(err){throw Error("Couldn’t load the feed. Check the code or connection and retry.")}
+  finally{clearTimeout(timer)}
+  try{
+    const bytes=s=>Uint8Array.from(atob(s.replaceAll("-","+").replaceAll("_","/")),x=>x.charCodeAt(0));
+    const key=await crypto.subtle.importKey("raw",bytes(secret),"AES-GCM",false,["decrypt"]);
+    const data=bytes(file.content);
+    const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:data.slice(0,12),additionalData:new TextEncoder().encode("neuroheroes-v1")},key,data.slice(12));
+    return normalize(JSON.parse(new TextDecoder().decode(plain)));
+  }catch(err){throw Error("Can’t open this feed. Check the pairing code and try again.")}
+}
+async function refresh(code=pairing){
+  if(loading||!code)return;
+  loading=true;$("refresh").disabled=$("manage").disabled=$("pair").querySelector("button").disabled=true;
+  status("Checking for new readings…");
+  try{
+    const fetched=await decrypt(code);
+    rows=merged(rows,fetched);pairing=code;$("code").value="";save();draw();status("");
+  }catch(e){status(e.message+(rows.length?" Showing saved readings.":""))}
+  finally{loading=false;$("refresh").disabled=$("manage").disabled=$("pair").querySelector("button").disabled=false}
+}
+$("pair").onsubmit=e=>{e.preventDefault();refresh($("code").value.trim().split("#").at(-1))};
+$("refresh").onclick=()=>refresh();
+$("period").onclick=e=>{
+  if(!e.target.dataset.days)return;
+  days=Number(e.target.dataset.days);
+  for(const b of $("period").children)b.setAttribute("aria-pressed",String(b===e.target));
+  draw();
+};
+$("metric").onchange=chart;
+$("platform").onchange=$("sort").onchange=ranking;
+new ResizeObserver(()=>{if(rows.length)chart()}).observe($("chart"));
+$("manage").onclick=()=>{
+  $("feedback").textContent="";$("choice").hidden=true;
+  $("pairHelp").textContent=pairing?"Keep the code private. Paste it into NeuroHeroes in your installed App Hub to connect that device.":"Use Connect.html in the NeuroHeroesStats folder on your PC. You can also import a backup to view it offline.";
+  $("settings").showModal();
+};
+$("close").onclick=()=>$("settings").close();
+$("forget").onclick=()=>{
+  if(!confirm("Disconnect and remove local readings from this device? The PC history stays intact."))return;
+  try{localStorage.removeItem(storageKey)}catch(e){$("feedback").textContent="Couldn’t clear device storage.";return}
+  rows=[];pairing="";pending=[];$("settings").close();status("");draw();
+};
+$("copy").onclick=async()=>{
+  try{await navigator.clipboard.writeText(pairing);$("feedback").textContent="Code copied. Open NeuroHeroes in App Hub and paste it."}
+  catch(e){$("feedback").textContent="Clipboard unavailable. Copy from Connect.html on your PC."}
+};
+$("backup").onclick=()=>{
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,rows},null,2)],{type:"application/json"}));
+  a.download="NeuroHeroes-"+new Date().toISOString().slice(0,10)+".json";
+  document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+};
+$("upload").onclick=()=>$("file").click();
+$("file").onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  $("choice").hidden=true;$("feedback").textContent="";
+  try{
+    if(file.size>5000000)throw Error("File too large");
+    const data=JSON.parse(await file.text());
+    if(data.version!==1||!data.rows?.length)throw Error("No entries");
+    pending=normalize(data.rows);
+    $("summary").textContent=pending.length+" readings. Merge keeps both histories and uses the imported value for matching timestamps.";
+    $("choice").hidden=false;
+  }catch(err){$("feedback").textContent="Choose a valid NeuroHeroes JSON backup. Nothing changed."}
+  e.target.value="";
+};
+for(const action of ["merge","replace"])$(action).onclick=()=>{
+  try{rows=action==="merge"?merged(rows,pending):pending}
+  catch(e){$("feedback").textContent="Can’t combine these histories. Nothing changed.";return}
+  save();$("settings").close();draw();status("Local history updated.");
+};
+const fragment=location.hash.slice(1);
+if(fragment)history.replaceState(null,"",location.pathname+location.search);
+try{
+  const saved=JSON.parse(localStorage.getItem(storageKey)||'{"rows":[]}');
+  rows=normalize(saved.rows);
+  if(codeRE.test(saved.pairing))pairing=saved.pairing;
+}catch(e){status("Saved history unavailable. Reconnect or import a backup.")}
+draw();refresh(fragment||pairing);
+if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("./sw.js").catch(e=>status("Offline installation failed. Retry online."));
+</script>
+<script>
+(function(){
+  var BUILD="20261218151917";
+  if(BUILD.indexOf("APP_BUILD")>-1)return;
+  let busy=false;
+  async function check(){
+    if(busy||document.visibilityState!=="visible"||!navigator.onLine||$("settings").open||$("code").value)return;
+    busy=true;
+    try{
+      const response=await fetch("./?_au="+Date.now(),{cache:"no-store"});
+      const match=response.ok&&(await response.text()).match(/var BUILD="([^"]+)"/);
+      if(match&&match[1]!==BUILD&&!match[1].includes("APP_BUILD"))location.reload();
+    }catch(error){console.warn("Build check unavailable",error)}
+    finally{busy=false}
+  }
+  document.addEventListener("visibilitychange",check);
+  window.addEventListener("pageshow",check);
+  window.addEventListener("focus",check);
+})();
+</script>
+</body>
+</html>
